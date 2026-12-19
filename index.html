@@ -1,16 +1,45 @@
 <!doctype html>
 <html lang="ru">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#080d14"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="manifest" href="./manifest.webmanifest"><link rel="stylesheet" href="./styles.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080d14">
+<meta name="description" content="Signal Lost — офлайн-детектив о цифровых уликах.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Signal Lost">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./styles.css">
 <title>Signal Lost</title>
 </head>
-<body><main class="shell">
-<header><div class="brand"><span class="dot"></span> SIGNAL LOST</div><span class="status">OFFLINE READY</span></header>
-<section class="hero"><p class="eyebrow">ФЕДЕРАЛЬНОЕ ПОЛЕВОЕ РАССЛЕДОВАНИЕ</p><h1>Связь<br><em>потеряна.</em></h1><p class="muted">Некоторые ответы спрятаны на виду. Твоя задача — восстановить картину событий.</p>
-<div class="case"><div class="case-top"><span>ДЕЛО № 001</span><span class="tag">ДОСТУПНО</span></div><h2>Последний сигнал</h2><p>В 02:14 сотрудник исследовательского центра отправил странное сообщение. Через минуту его аккаунт исчез из внутренней сети. Что произошло?</p><button id="start">ОТКРЫТЬ ДЕЛО <span>↗</span></button></div>
+<body>
+<main class="shell">
+<header><div class="brand"><span class="dot"></span> SIGNAL LOST</div><span class="status" id="networkStatus">ПРОВЕРКА СВЯЗИ…</span></header>
+<section class="hero">
+<p class="eyebrow">ФЕДЕРАЛЬНОЕ ПОЛЕВОЕ РАССЛЕДОВАНИЕ</p>
+<h1>Связь<br><em>потеряна.</em></h1>
+<p class="muted">Некоторые ответы спрятаны на виду. Твоя задача — восстановить картину событий.</p>
+<div class="case" id="caseCard">
+<div class="case-top"><span>ДЕЛО № 001</span><span class="tag">ДОСТУПНО</span></div>
+<h2>Последний сигнал</h2>
+<p>В 02:14 сотрудник исследовательского центра отправил странное сообщение. Через минуту его аккаунт исчез из внутренней сети. Что произошло?</p>
+<button id="start">ОТКРЫТЬ ДЕЛО <span>↗</span></button>
+</div>
 </section>
-<section id="game" class="game hidden"><div class="case-top"><span>ДЕЛО № 001 / УЛИКИ</span><span id="progress">0 / 3</span></div><h2 id="clueTitle"></h2><p id="clueText"></p><div id="choices" class="choices"></div><p id="feedback" class="feedback" aria-live="polite"></p><button id="next" class="secondary hidden">СЛЕДУЮЩАЯ УЛИКА →</button></section>
-<footer><span>FPR // FIELD TERMINAL</span><span id="saveState">ПРОГРЕСС СОХРАНЯЕТСЯ ЛОКАЛЬНО</span></footer>
-</main><script src="./app.js"></script></body></html>
+<section id="game" class="game hidden">
+<div class="case-top"><span>ДЕЛО № 001 / УЛИКИ</span><span id="progress">0 / 3</span></div>
+<h2 id="clueTitle"></h2><p id="clueText"></p>
+<div id="choices" class="choices"></div>
+<p id="feedback" class="feedback" aria-live="polite"></p>
+<button id="next" class="secondary hidden">СЛЕДУЮЩАЯ УЛИКА →</button>
+</section>
+<section class="install-note" id="installNote">
+<strong>ОФЛАЙН-РЕЖИМ</strong>
+<p>Открой игру с интернетом один раз и дождись статуса «ОФЛАЙН ГОТОВ». Затем её можно запускать без сети. На iPhone добавь Signal Lost на экран «Домой» через меню «Поделиться» в Safari.</p>
+</section>
+<footer><span>FPR // FIELD TERMINAL</span><span id="saveState">ПРОГРЕСС СОХРАНЯЕТСЯ НА УСТРОЙСТВЕ</span></footer>
+</main>
+<script src="./app.js"></script>
+</body>
+</html>
